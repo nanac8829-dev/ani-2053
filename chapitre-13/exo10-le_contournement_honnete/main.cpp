@@ -2,30 +2,35 @@
 #include <string>
 
 int main() {
-    int n;
-    std::cin >> n;
+    int n = 0;
+    if (!(std::cin >> n)) {
+        n = 0;
+    }
 
-    int descendre = 0, contourner = 0, chercher = 0, honnetes = 0;
+    int descendre = 0;
+    int contourner = 0;
+    int chercher = 0;
+    int honnetes = 0;
 
     for (int i = 0; i < n; i++) {
-        std::string nom, mot;
-        std::string dr, te, g, co, rv, rt;
-        int c, l, f;
+        std::string nom;
+        std::string mot;
+        std::string dr;
+        std::string te;
+        std::string genre;
+        std::string co;
+        std::string rv;
+        std::string rt;
+        int c = 0;
+        int l = 0;
+        int f = 0;
 
-        // nom DROIT dr TEMOIN te GENRE g CORRECTION c LIVRAISON l
-        // FICHIERS f COMMENTAIRE co REVERSIBLE rv RETRAIT rt
-        std::cin >> nom
-                 >> mot >> dr
-                 >> mot >> te
-                 >> mot >> g
-                 >> mot >> c
-                 >> mot >> l
-                 >> mot >> f
-                 >> mot >> co
-                 >> mot >> rv
-                 >> mot >> rt;
+        if (!(std::cin >> nom >> mot >> dr >> mot >> te >> mot >> genre
+                       >> mot >> c >> mot >> l >> mot >> f
+                       >> mot >> co >> mot >> rv >> mot >> rt)) {
+            break;
+        }
 
-        // Décision : première règle qui s'applique.
         std::string decision;
         if (dr == "NON") {
             decision = "CONTOURNER";
@@ -37,8 +42,8 @@ int main() {
             decision = "DESCENDRE";
         }
 
-        bool contourne = (decision == "CONTOURNER" ||
-                          decision == "CONTOURNER_ET_TICKET");
+        bool contourne = (decision == "CONTOURNER"
+                          || decision == "CONTOURNER_ET_TICKET");
 
         std::string qualite;
         if (contourne) {
@@ -54,15 +59,23 @@ int main() {
         }
 
         std::cout << nom << " " << decision;
-        if (contourne) std::cout << " " << qualite;
-        if (g == "CONCEPTION" && decision != "CHERCHER") std::cout << " ANNONCER";
+        if (contourne) {
+            std::cout << " " << qualite;
+        }
+        if (genre == "CONCEPTION" && decision != "CHERCHER") {
+            std::cout << " ANNONCER";
+        }
         std::cout << "\n";
 
-        if (decision == "DESCENDRE") descendre++;
-        else if (decision == "CHERCHER") chercher++;
-        else {
+        if (decision == "DESCENDRE") {
+            descendre++;
+        } else if (decision == "CHERCHER") {
+            chercher++;
+        } else {
             contourner++;
-            if (qualite == "HONNETE") honnetes++;
+            if (qualite == "HONNETE") {
+                honnetes++;
+            }
         }
     }
 
