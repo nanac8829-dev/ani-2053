@@ -4,7 +4,9 @@
 int main() {
     int v = 0;
     int n = 0;
-    std::cin >> v >> n;
+    if (!(std::cin >> v >> n)) {
+        n = 0;
+    }
     int xe = 0;
     int xi = 0;
     int se = 0;
@@ -15,11 +17,15 @@ int main() {
     bool rt = false;
     for (int i = 1; i <= n; i++) {
         int k = 0;
-        std::cin >> k;
+        if (!(std::cin >> k)) {
+            break;
+        }
         bool appui = false;
         for (int j = 0; j < k; j++) {
             std::string e;
-            std::cin >> e;
+            if (!(std::cin >> e) || e.size() < 2) {
+                break;
+            }
             bool on = (e[0] == '+');
             std::string nom = e.substr(1);
             if (nom == "SPACE") {
