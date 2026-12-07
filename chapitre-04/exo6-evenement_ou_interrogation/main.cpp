@@ -2,49 +2,60 @@
 #include <string>
 
 int main() {
-    int v, n;
+    int v = 0;
+    int n = 0;
     std::cin >> v >> n;
-
-    int xe = 0, xi = 0;
-    int sautsEv = 0, sautsInt = 0, manques = 0;
-
-    // État des trois touches : enfoncée (true) ou relâchée (false).
-    bool space = false, left = false, right = false;
-
+    int xe = 0;
+    int xi = 0;
+    int se = 0;
+    int si = 0;
+    int mq = 0;
+    bool sp = false;
+    bool lf = false;
+    bool rt = false;
     for (int i = 1; i <= n; i++) {
-        int k;
+        int k = 0;
         std::cin >> k;
-
-        // Y a-t-il eu au moins un +SPACE dans cette image ?
-        bool appuiSpace = false;
-
+        bool appui = false;
         for (int j = 0; j < k; j++) {
             std::string e;
             std::cin >> e;
-
-            char signe = e[0];
+            bool on = (e[0] == '+');
             std::string nom = e.substr(1);
-            bool enfoncee = (signe == '+');
-
             if (nom == "SPACE") {
-                space = enfoncee;
-                if (enfoncee) {
-                    sautsEv++;          // chaque +SPACE compte, répétitions comprises
-                    appuiSpace = true;
+                sp = on;
+                if (on) {
+                    se++;
+                    appui = true;
                 }
             } else if (nom == "RIGHT") {
-                right = enfoncee;
-                if (enfoncee) xe += v;  // chaque +RIGHT avance
+                rt = on;
+                if (on) {
+                    xe += v;
+                }
             } else if (nom == "LEFT") {
-                left = enfoncee;
-                if (enfoncee) xe -= v;  // chaque +LEFT recule
+                lf = on;
+                if (on) {
+                    xe -= v;
+                }
             }
-            // Tout autre nom est ignoré.
         }
-
-        // Interrogation : une seule fois, après tous les événements.
-        if (space) sautsInt++;
-        if (right) xi += v;
-        if (left) xi -= v;
-
-        // Appui manqué : un +SPACE vu, mais SPACE n'est plus enfoncée à
+        if (sp) {
+            si++;
+        }
+        if (rt) {
+            xi += v;
+        }
+        if (lf) {
+            xi -= v;
+        }
+        if (appui && !sp) {
+            mq++;
+        }
+        std::cout << i << " " << xe << " " << xi << "\n";
+    }
+    std::cout << "SAUTS EVENEMENTS " << se << "\n";
+    std::cout << "SAUTS INTERROGATION " << si << "\n";
+    std::cout << "MANQUES " << mq << "\n";
+    return 0;
+}
