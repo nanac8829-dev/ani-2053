@@ -1,14 +1,16 @@
 #include <iostream>
+#include <sstream>
 #include <string>
 
-void ecrire(long long s) {
+std::string temps(long long s) {
     long long m = s / 60;
     long long r = s % 60;
-    std::cout << m << ":";
+    std::string res = std::to_string(m) + ":";
     if (r < 10) {
-        std::cout << "0";
+        res += "0";
     }
-    std::cout << r;
+    res += std::to_string(r);
+    return res;
 }
 
 int main() {
@@ -21,46 +23,42 @@ int main() {
     long long attente = 0;
     long long total = 0;
 
-    long long t = 0;
-    std::string cmd;
-    while (std::cin >> t >> cmd) {
+    std::string ligne;
+    while (std::getline(std::cin, ligne)) {
+        std::istringstream flux(ligne);
+        long long t = 0;
+        std::string cmd;
+        if (!(flux >> t >> cmd)) {
+            continue;
+        }
         if (cmd == "DEBUT") {
-            std::cin >> nom >> minG >> parjour;
+            flux >> nom >> minG >> parjour;
             actif = true;
             debut = t;
             gestes = 0;
             attente = 0;
         } else if (cmd == "FIN") {
-            std::string autre;
-            std::cin >> autre;
             if (actif) {
-                long long en_trop = 0;
+                long long enTrop = 0;
                 if (gestes > minG) {
-                    en_trop = gestes - minG;
+                    enTrop = gestes - minG;
                 }
                 long long secondes = (attente * parjour) / 1000;
                 total += secondes;
-                std::cout << nom << " GESTES " << gestes
-                          << " EN_TROP " << en_trop
-                          << " DUREE " << (t - debut)
-                          << " ATTENTE " << attente << " JOUR ";
-                ecrire(secondes);
-                std::cout << "\n";
+                std::cout << nom << " GESTES " << gestes;
+                std::cout << " EN_TROP " << enTrop;
+                std::cout << " DUREE " << (t - debut);
+                std::cout << " ATTENTE " << attente;
+                std::cout << " JOUR " << temps(secondes) << "\n";
                 actif = false;
-            }
-        } else if (cmd == "TOUCHE") {
-            std::string x;
-            std::cin >> x;
-            if (actif) {
-                gestes++;
             }
         } else if (cmd == "ATTENTE") {
             long long d = 0;
-            std::cin >> d;
+            flux >> d;
             if (actif) {
                 attente += d;
             }
-        } else {
+        } else if (cmd == "CLIC" || cmd == "TOUCHE" || cmd == "MOLETTE" || cmd == "GLISSE") {
             if (actif) {
                 gestes++;
             }
@@ -70,8 +68,6 @@ int main() {
     if (actif) {
         std::cout << nom << " INACHEVEE\n";
     }
-    std::cout << "TOTAL_JOUR ";
-    ecrire(total);
-    std::cout << "\n";
+    std::cout << "TOTAL_JOUR " << temps(total) << "\n";
     return 0;
 }
