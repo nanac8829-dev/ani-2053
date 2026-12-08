@@ -1,60 +1,44 @@
 #include <iostream>
-#include <string>
 
 int main() {
-    int v, n;
-    std::cin >> v >> n;
+    long long C = 0;
+    long long R = 0;
+    long long W = 0;
+    long long H = 0;
+    long long F = 1;
+    long long D = 1;
+    long long P = 1;
+    std::cin >> C >> R >> W >> H >> F >> D >> P;
 
-    int xe = 0, xi = 0;
-    int sautsEv = 0, sautsInt = 0, manques = 0;
+    int n = 0;
+    std::cin >> n;
 
-    // État des trois touches : enfoncée (true) ou relâchée (false).
-    bool space = false, left = false, right = false;
+    long long acc = 0;
+    long long cur = 0;
+    int avances = 0;
+    int plafonnes = 0;
 
-    for (int i = 1; i <= n; i++) {
-        int k;
-        std::cin >> k;
-
-        // Y a-t-il eu au moins un +SPACE dans cette image ?
-        bool appuiSpace = false;
-
-        for (int j = 0; j < k; j++) {
-            std::string e;
-            std::cin >> e;
-
-            char signe = e[0];
-            std::string nom = e.substr(1);
-            bool enfoncee = (signe == '+');
-
-            if (nom == "SPACE") {
-                space = enfoncee;
-                if (enfoncee) {
-                    sautsEv++;          // chaque +SPACE compte, répétitions comprises
-                    appuiSpace = true;
-                }
-            } else if (nom == "RIGHT") {
-                right = enfoncee;
-                if (enfoncee) xe += v;  // chaque +RIGHT avance
-            } else if (nom == "LEFT") {
-                left = enfoncee;
-                if (enfoncee) xe -= v;  // chaque +LEFT recule
-            }
-            // Tout autre nom est ignoré.
+    for (int i = 0; i < n; i++) {
+        long long dt = 0;
+        if (!(std::cin >> dt)) {
+            break;
         }
-
-        // Interrogation : une seule fois, après tous les événements.
-        if (space) sautsInt++;
-        if (right) xi += v;
-        if (left) xi -= v;
-
-        // Appui manqué : un +SPACE vu, mais SPACE n'est plus enfoncée à la fin.
-        if (appuiSpace && !space) manques++;
-
-        std::cout << i << " " << xe << " " << xi << "\n";
+        if (dt > P) {
+            dt = P;
+            plafonnes++;
+        }
+        acc += dt;
+        while (acc >= D) {
+            acc -= D;
+            cur = (cur + 1) % F;
+            avances++;
+        }
+        long long x = (cur % C) * W;
+        long long y = (cur / C) * H;
+        std::cout << cur << " " << x << " " << y << " " << W << " " << H << "\n";
     }
 
-    std::cout << "SAUTS EVENEMENTS " << sautsEv << "\n";
-    std::cout << "SAUTS INTERROGATION " << sautsInt << "\n";
-    std::cout << "MANQUES " << manques << "\n";
+    std::cout << "AVANCES " << avances << "\n";
+    std::cout << "PLAFONNES " << plafonnes << "\n";
     return 0;
 }
